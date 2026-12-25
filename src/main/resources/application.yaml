@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: rria
+  profiles:
+    active: dev
+  config:
+    import: "configserver:http://localhost:8888"
+  cloud:
+    config:
+      fail-fast: true # Forces startup to fail immediately if Spring Cloud Config Server is unreachable
+
+  
+app:
+  mq:
+    outbound-queue-name: DEV.QUEUE.1
+    ssl:
+      trust-store: /Users/jagans/mq-tls/mq-truststore.p12
+      trust-store-password: ${mq_truststore_password}
+      trust-store-type: PKCS12
+  kafka:
+    topics:
+      input: raw-events-topic
+      output: enriched-events-topic
+  enrichment:
+    target-collection: ENRICH_FX_VALUATIONS
+    # Define any number of dynamic lookup steps here
+    rules:
+      - name: legalEntityLookup
+        source-json-path: /legalId        # JSON Pointer path in the incoming Kafka event
+        redis-key-prefix: "ref:legal_entity:"
+        redis-ttl-minutes: 60
+        mongo-collection: INGEST_REF_LEGAL_ENTITIES
+        mongo-lookup-field: legalId
+        target-node-name: legalEntityDetails    # Key under which enriched data is attached 
