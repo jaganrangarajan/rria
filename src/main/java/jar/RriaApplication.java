@@ -73,7 +73,7 @@ public class RriaApplication {
 	@Bean
     public CommandLineRunner testIbmMqConnection(JmsTemplate jmsTemplate, @Value("${app.mq.outbound-queue-name}") String outboundQueue) {
         return args -> {
-            String queueName = "DEV.QUEUE.1";
+            String queueName = outboundQueue; //"DEV.QUEUE.1";
             String testPayload = "Hello from Spring Boot 4 to IBM MQ!";
 
             // 1. Send a test message to DEV.QUEUE.1

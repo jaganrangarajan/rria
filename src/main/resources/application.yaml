@@ -13,10 +13,10 @@ spring:
 app:
   mq:
     outbound-queue-name: DEV.QUEUE.1
-    ssl:
-      trust-store: /Users/jagans/mq-tls/mq-truststore.p12
-      trust-store-password: ${mq_truststore_password}
-      trust-store-type: PKCS12
+    #ssl:
+      #trust-store: /Users/jagans/mq-tls/mq-truststore.p12
+      #trust-store-password: ${mq_truststore_password}
+      #trust-store-type: PKCS12
   kafka:
     topics:
       input: raw-events-topic
